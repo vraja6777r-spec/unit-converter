@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Unit Converter</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 20px;
+  width: 300px;
+  margin: auto;
+  margin-top: 100px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  background: #22c55e;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>Unit Converter</h2>
+
+<input type="number" id="inputValue" placeholder="Enter value">
+
+<select id="conversionType">
+  <option value="km-m">KM → M</option>
+  <option value="m-km">M → KM</option>
+  <option value="c-f">C → F</option>
+  <option value="f-c">F → C</option>
+  <option value="kg-g">KG → G</option>
+  <option value="g-kg">G → KG</option>
+</select>
+
+<button onclick="convert()">Convert</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+function convert() {
+  let value = document.getElementById("inputValue").value;
+  let type = document.getElementById("conversionType").value;
+  let result;
+
+  if (type === "km-m") result = value * 1000;
+  else if (type === "m-km") result = value / 1000;
+  else if (type === "c-f") result = (value * 9/5) + 32;
+  else if (type === "f-c") result = (value - 32) * 5/9;
+  else if (type === "kg-g") result = value * 1000;
+  else if (type === "g-kg") result = value / 1000;
+
+  document.getElementById("result").innerText = "Result: " + result;
+}
+</script>
+
+</body>
+</html>
